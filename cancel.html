@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Payment Cancelled - Blinkit</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/layout.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <style>
+        .cancel-container {
+            max-width: 600px;
+            margin: 80px auto;
+            padding: 40px;
+            text-align: center;
+            background: #fff;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+        }
+        .cancel-icon {
+            font-size: 80px;
+            margin-bottom: 20px;
+            animation: shake 0.5s;
+        }
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-10px); }
+            75% { transform: translateX(10px); }
+        }
+        .cancel-title {
+            font-size: 32px;
+            color: #e74c3c;
+            margin-bottom: 10px;
+        }
+        .cancel-message {
+            font-size: 18px;
+            color: #666;
+            margin-bottom: 30px;
+        }
+        .info-box {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 30px 0;
+            text-align: left;
+        }
+        .info-box ul {
+            list-style-position: inside;
+            color: #555;
+            line-height: 2;
+        }
+        .btn-group {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            margin-top: 30px;
+        }
+        .btn {
+            padding: 15px 30px;
+            font-size: 16px;
+            border-radius: 8px;
+            border: none;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+        }
+        .btn-primary {
+            background: #54b226;
+            color: white;
+        }
+        .btn-secondary {
+            background: #f0f0f0;
+            color: #333;
+        }
+        .reassurance {
+            background: #e3f2fd;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 20px 0;
+            color: #1565c0;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <a href="index.html"><h1>blinkit</h1></a>
+                    <p class="tagline">groceries in minutes</p>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Cancel Content -->
+    <div class="cancel-container">
+        <div class="cancel-icon">❌</div>
+        <h1 class="cancel-title">Payment Cancelled</h1>
+        <p class="cancel-message">Your payment was not completed. Don't worry, no charges were made.</p>
+
+        <div class="reassurance">
+            <strong>🛡️ Your cart items are safe!</strong><br>
+            All items are still in your cart and ready for checkout.
+        </div>
+
+        <div class="info-box">
+            <h3>What happened?</h3>
+            <ul>
+                <li>You chose to cancel the payment</li>
+                <li>Payment was interrupted</li>
+                <li>Session timed out</li>
+            </ul>
+        </div>
+
+        <div class="info-box">
+            <h3>What's next?</h3>
+            <ul>
+                <li>Your cart items are saved</li>
+                <li>Review your order and try again</li>
+                <li>Contact support if you need help</li>
+            </ul>
+        </div>
+
+        <p style="color: #666; font-size: 14px; margin: 20px 0;">
+            💡 Need help? Contact our support team<br>
+            📧 support@blinkit.com | 📞 1800-123-4567
+        </p>
+
+        <div class="btn-group">
+            <a href="checkout.html" class="btn btn-primary">Return to Checkout</a>
+            <a href="index.html" class="btn btn-secondary">Continue Shopping</a>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom">
+                <p>&copy; 2026 Blinkit. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Preserve cart items in localStorage
+        console.log('Payment cancelled - Cart items preserved');
+        
+        // Log cancellation for analytics (optional)
+        const urlParams = new URLSearchParams(window.location.search);
+        const sessionId = urlParams.get('session_id');
+        if (sessionId) {
+            console.log('Cancelled session:', sessionId);
+        }
+    </script>
+</body>
+</html>

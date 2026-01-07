@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blinkit - Grocery in Minutes</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/layout.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="stylesheet" href="css/animations.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <h1>blinkit</h1>
+                    <p class="tagline">groceries in minutes</p>
+                </div>
+                
+                <!-- Location Selector -->
+                <div class="location-selector">
+                    <span class="location-icon">📍</span>
+                    <div class="location-text">
+                        <span class="delivery-label">Delivery in 10 minutes</span>
+                        <input type="text" placeholder="Select your location" class="location-input">
+                    </div>
+                </div>
+                
+                <!-- Search Bar -->
+                <div class="search-bar">
+                    <input type="text" placeholder='Search "milk"' id="search-input">
+                    <button class="search-btn">🔍</button>
+                </div>
+                
+                <!-- User Actions -->
+                <div class="header-actions">
+                    <button class="btn-login">Login</button>
+                    <button class="btn-cart" id="cart-toggle">
+                        <span class="cart-icon">🛒</span>
+                        <span class="cart-count" id="cart-count">0</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Category Navigation -->
+    <nav class="category-nav">
+        <div class="container">
+            <div class="category-list">
+                <a href="products.html?category=vegetables" class="category-item">
+                    <span class="category-icon">🥬</span>
+                    <span>Vegetables & Fruits</span>
+                </a>
+                <a href="products.html?category=dairy" class="category-item">
+                    <span class="category-icon">🥛</span>
+                    <span>Dairy & Breakfast</span>
+                </a>
+                <a href="products.html?category=snacks" class="category-item">
+                    <span class="category-icon">🍪</span>
+                    <span>Snacks & Munchies</span>
+                </a>
+                <a href="products.html?category=beverages" class="category-item">
+                    <span class="category-icon">🥤</span>
+                    <span>Cold Drinks & Juices</span>
+                </a>
+                <a href="products.html?category=instant" class="category-item">
+                    <span class="category-icon">🍜</span>
+                    <span>Instant & Frozen</span>
+                </a>
+                <a href="products.html?category=bakery" class="category-item">
+                    <span class="category-icon">🍞</span>
+                    <span>Bakery & Biscuits</span>
+                </a>
+                <a href="products.html?category=cleaning" class="category-item">
+                    <span class="category-icon">🧼</span>
+                    <span>Cleaning Essentials</span>
+                </a>
+                <a href="products.html?category=personal" class="category-item">
+                    <span class="category-icon">🧴</span>
+                    <span>Personal Care</span>
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Banner -->
+    <section class="hero-banner">
+        <div class="container">
+            <div class="banner-content">
+                <h2>India's last minute app 🚀</h2>
+                <p>Get your groceries delivered in 10 minutes</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Trending Now Section -->
+    <section class="trending-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Trending Now 🔥</h2>
+                <a href="products.html" class="view-all">View All →</a>
+            </div>
+            <div class="product-grid" id="trending-products">
+                <!-- Products will be loaded dynamically -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Categories -->
+    <section class="featured-categories">
+        <div class="container">
+            <h2>Shop by Category</h2>
+            <div class="category-grid">
+                <div class="category-card" onclick="window.location.href='products.html?category=vegetables'">
+                    <div class="category-image">🥬</div>
+                    <h3>Fresh Vegetables</h3>
+                    <p>Farm fresh produce</p>
+                </div>
+                <div class="category-card" onclick="window.location.href='products.html?category=dairy'">
+                    <div class="category-image">🥛</div>
+                    <h3>Dairy Products</h3>
+                    <p>Fresh milk & more</p>
+                </div>
+                <div class="category-card" onclick="window.location.href='products.html?category=snacks'">
+                    <div class="category-image">🍪</div>
+                    <h3>Snacks</h3>
+                    <p>Munchies & treats</p>
+                </div>
+                <div class="category-card" onclick="window.location.href='products.html?category=beverages'">
+                    <div class="category-image">🥤</div>
+                    <h3>Beverages</h3>
+                    <p>Drinks & juices</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>blinkit</h3>
+                    <p>Groceries delivered in 10 minutes</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Useful Links</h4>
+                    <ul>
+                        <li><a href="#">About</a></li>
+                        <li><a href="#">Careers</a></li>
+                        <li><a href="#">Blog</a></li>
+                        <li><a href="#">Press</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Categories</h4>
+                    <ul>
+                        <li><a href="products.html?category=vegetables">Vegetables & Fruits</a></li>
+                        <li><a href="products.html?category=dairy">Dairy & Breakfast</a></li>
+                        <li><a href="products.html?category=snacks">Snacks & Munchies</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Blinkit. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Cart Sidebar (Hidden by default) -->
+    <div class="cart-sidebar" id="cart-sidebar">
+        <div class="cart-header">
+            <h3>My Cart</h3>
+            <button class="close-cart" id="close-cart">✕</button>
+        </div>
+        <div class="cart-items" id="cart-items">
+            <!-- Cart items will be loaded here -->
+        </div>
+        <div class="cart-footer">
+            <div class="cart-total">
+                <span>Total:</span>
+                <span class="total-amount" id="total-amount">₹0.00</span>
+            </div>
+            <button class="btn-checkout" id="btn-checkout">Proceed to Checkout</button>
+        </div>
+    </div>
+
+    <!-- Overlay -->
+    <div class="overlay" id="overlay"></div>
+
+    <!-- Scripts -->
+    <script type="module" src="js/app.js"></script>
+    <script type="module" src="js/cart.js"></script>
+</body>
+</html>

@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Payment Successful - Blinkit</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/layout.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <style>
+        .success-container {
+            max-width: 600px;
+            margin: 80px auto;
+            padding: 40px;
+            text-align: center;
+            background: #fff;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+        }
+        .success-icon {
+            font-size: 80px;
+            margin-bottom: 20px;
+            animation: bounce 1s;
+        }
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+            40% { transform: translateY(-20px); }
+            60% { transform: translateY(-10px); }
+        }
+        .success-title {
+            font-size: 32px;
+            color: #2ecc71;
+            margin-bottom: 10px;
+        }
+        .success-message {
+            font-size: 18px;
+            color: #666;
+            margin-bottom: 30px;
+        }
+        .order-details {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 30px 0;
+            text-align: left;
+        }
+        .order-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px solid #e0e0e0;
+        }
+        .order-row:last-child {
+            border-bottom: none;
+            font-weight: bold;
+            font-size: 18px;
+        }
+        .btn-group {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            margin-top: 30px;
+        }
+        .btn {
+            padding: 15px 30px;
+            font-size: 16px;
+            border-radius: 8px;
+            border: none;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+        }
+        .btn-primary {
+            background: #54b226;
+            color: white;
+        }
+        .btn-secondary {
+            background: #f0f0f0;
+            color: #333;
+        }
+        .delivery-info {
+            background: #fff3cd;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 20px 0;
+            color: #856404;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <a href="index.html"><h1>blinkit</h1></a>
+                    <p class="tagline">groceries in minutes</p>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Success Content -->
+    <div class="success-container">
+        <div class="success-icon">✅</div>
+        <h1 class="success-title">Payment Successful!</h1>
+        <p class="success-message">Thank you for your order. Your groceries are on the way!</p>
+
+        <div class="delivery-info">
+            <strong>⚡ Express Delivery</strong><br>
+            Your order will arrive in approximately <strong>10 minutes</strong>
+        </div>
+
+        <div class="order-details">
+            <h3>Order Summary</h3>
+            <div class="order-row">
+                <span>Order ID:</span>
+                <span id="order-id">#BLK-<span id="random-order-id"></span></span>
+            </div>
+            <div class="order-row">
+                <span>Items Total:</span>
+                <span id="items-total">₹0.00</span>
+            </div>
+            <div class="order-row">
+                <span>Delivery Fee:</span>
+                <span>FREE</span>
+            </div>
+            <div class="order-row">
+                <span>Handling Charge:</span>
+                <span>₹5.00</span>
+            </div>
+            <div class="order-row">
+                <span>Total Paid:</span>
+                <span id="total-paid">₹0.00</span>
+            </div>
+        </div>
+
+        <p style="color: #666; font-size: 14px; margin: 20px 0;">
+            📧 Order confirmation has been sent to your email<br>
+            📱 Track your order in real-time
+        </p>
+
+        <div class="btn-group">
+            <a href="index.html" class="btn btn-primary">Continue Shopping</a>
+            <a href="#" class="btn btn-secondary" id="track-order">Track Order</a>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom">
+                <p>&copy; 2026 Blinkit. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script type="module">
+        import { handlePaymentSuccess } from './js/stripe-handler.js';
+
+        // Generate random order ID
+        document.getElementById('random-order-id').textContent = Math.floor(100000 + Math.random() * 900000);
+
+        // Get order details from URL params
+        const urlParams = new URLSearchParams(window.location.search);
+        const sessionId = urlParams.get('session_id');
+        const isDemo = urlParams.get('demo');
+
+        // Display demo badge if in demo mode
+        if (isDemo) {
+            const demoBadge = document.createElement('div');
+            demoBadge.style.cssText = 'background: #fff3cd; color: #856404; padding: 10px; text-align: center; font-weight: bold; border-bottom: 2px solid #ffc107;';
+            demoBadge.textContent = '🎭 DEMO MODE - This is a simulated payment';
+            document.body.insertBefore(demoBadge, document.body.firstChild);
+        }
+
+        // Load order summary from localStorage or lastOrder
+        let cartTotal = 0;
+        const lastOrder = localStorage.getItem('lastOrder');
+        
+        if (lastOrder) {
+            try {
+                const orderData = JSON.parse(lastOrder);
+                cartTotal = orderData.amount || 0;
+                
+                // Display email if available
+                if (orderData.email) {
+                    const emailInfo = document.createElement('p');
+                    emailInfo.style.cssText = 'color: #666; font-size: 14px; margin-top: 15px;';
+                    emailInfo.textContent = `📧 Confirmation sent to: ${orderData.email}`;
+                    document.querySelector('.delivery-info').after(emailInfo);
+                }
+            } catch (e) {
+                console.error('Error parsing last order:', e);
+            }
+        } else {
+            // Fallback to old cart total
+            const oldTotal = localStorage.getItem('cartTotal');
+            cartTotal = oldTotal ? parseFloat(oldTotal) : 0;
+        }
+
+        const handlingCharge = 5;
+        const total = cartTotal + handlingCharge;
+
+        document.getElementById('items-total').textContent = `₹${cartTotal.toFixed(2)}`;
+        document.getElementById('total-paid').textContent = `₹${total.toFixed(2)}`;
+
+        // Handle payment success (verify with backend)
+        if (sessionId) {
+            handlePaymentSuccess().catch(err => {
+                console.error('Payment verification error:', err);
+            });
+        }
+
+        // Clear old cart data
+        localStorage.removeItem('cartTotal');
+
+        // Track order button
+        document.getElementById('track-order').addEventListener('click', (e) => {
+            e.preventDefault();
+            alert('🚚 Order tracking feature coming soon!\n\nYour order is being prepared and will be delivered in 10 minutes.\n\nOrder ID: #BLK-' + document.getElementById('random-order-id').textContent);
+        });
+
+        // Log session details for debugging
+        if (sessionId) {
+            console.log('✅ Payment Session ID:', sessionId);
+        }
+        console.log('📦 Order Total:', `₹${total.toFixed(2)}`);
+    </script>
+</body>
+</html>

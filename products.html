@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Products - Blinkit</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/layout.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="stylesheet" href="css/animations.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <a href="index.html"><h1>blinkit</h1></a>
+                    <p class="tagline">groceries in minutes</p>
+                </div>
+                
+                <!-- Location Selector -->
+                <div class="location-selector">
+                    <span class="location-icon">📍</span>
+                    <div class="location-text">
+                        <span class="delivery-label">Delivery in 10 minutes</span>
+                        <input type="text" placeholder="Select your location" class="location-input">
+                    </div>
+                </div>
+                
+                <!-- Search Bar -->
+                <div class="search-bar">
+                    <input type="text" placeholder='Search "milk"' id="search-input">
+                    <button class="search-btn">🔍</button>
+                </div>
+                
+                <!-- User Actions -->
+                <div class="header-actions">
+                    <button class="btn-login">Login</button>
+                    <button class="btn-cart" id="cart-toggle">
+                        <span class="cart-icon">🛒</span>
+                        <span class="cart-count" id="cart-count">0</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Breadcrumb -->
+    <div class="breadcrumb">
+        <div class="container">
+            <a href="index.html">Home</a> / <span id="current-category">Products</span>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <main class="products-page">
+        <div class="container">
+            <div class="products-layout">
+                
+                <!-- Filters Sidebar -->
+                <aside class="filters-sidebar">
+                    <div class="filter-section">
+                        <h3>Categories</h3>
+                        <div class="filter-options">
+                            <label class="filter-option">
+                                <input type="checkbox" name="category" value="vegetables" class="filter-checkbox">
+                                <span>Vegetables & Fruits</span>
+                            </label>
+                            <label class="filter-option">
+                                <input type="checkbox" name="category" value="dairy" class="filter-checkbox">
+                                <span>Dairy & Breakfast</span>
+                            </label>
+                            <label class="filter-option">
+                                <input type="checkbox" name="category" value="snacks" class="filter-checkbox">
+                                <span>Snacks & Munchies</span>
+                            </label>
+                            <label class="filter-option">
+                                <input type="checkbox" name="category" value="beverages" class="filter-checkbox">
+                                <span>Cold Drinks & Juices</span>
+                            </label>
+                            <label class="filter-option">
+                                <input type="checkbox" name="category" value="instant" class="filter-checkbox">
+                                <span>Instant & Frozen</span>
+                            </label>
+                            <label class="filter-option">
+                                <input type="checkbox" name="category" value="bakery" class="filter-checkbox">
+                                <span>Bakery & Biscuits</span>
+                            </label>
+                            <label class="filter-option">
+                                <input type="checkbox" name="category" value="cleaning" class="filter-checkbox">
+                                <span>Cleaning Essentials</span>
+                            </label>
+                            <label class="filter-option">
+                                <input type="checkbox" name="category" value="personal" class="filter-checkbox">
+                                <span>Personal Care</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="filter-section">
+                        <h3>Price Range</h3>
+                        <div class="filter-options">
+                            <label class="filter-option">
+                                <input type="checkbox" name="price" value="0-50" class="filter-checkbox">
+                                <span>Under ₹50</span>
+                            </label>
+                            <label class="filter-option">
+                                <input type="checkbox" name="price" value="50-100" class="filter-checkbox">
+                                <span>₹50 - ₹100</span>
+                            </label>
+                            <label class="filter-option">
+                                <input type="checkbox" name="price" value="100-200" class="filter-checkbox">
+                                <span>₹100 - ₹200</span>
+                            </label>
+                            <label class="filter-option">
+                                <input type="checkbox" name="price" value="200-500" class="filter-checkbox">
+                                <span>₹200 - ₹500</span>
+                            </label>
+                            <label class="filter-option">
+                                <input type="checkbox" name="price" value="500+" class="filter-checkbox">
+                                <span>Above ₹500</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="filter-section">
+                        <h3>Brand</h3>
+                        <div class="filter-options">
+                            <label class="filter-option">
+                                <input type="checkbox" name="brand" value="amul" class="filter-checkbox">
+                                <span>Amul</span>
+                            </label>
+                            <label class="filter-option">
+                                <input type="checkbox" name="brand" value="britannia" class="filter-checkbox">
+                                <span>Britannia</span>
+                            </label>
+                            <label class="filter-option">
+                                <input type="checkbox" name="brand" value="nestle" class="filter-checkbox">
+                                <span>Nestlé</span>
+                            </label>
+                            <label class="filter-option">
+                                <input type="checkbox" name="brand" value="parle" class="filter-checkbox">
+                                <span>Parle</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <button class="btn-clear-filters" id="clear-filters">Clear All Filters</button>
+                </aside>
+
+                <!-- Products Grid -->
+                <section class="products-content">
+                    <div class="products-header">
+                        <h2 id="category-title">All Products</h2>
+                        <div class="sort-options">
+                            <label for="sort-select">Sort by:</label>
+                            <select id="sort-select" class="sort-select">
+                                <option value="relevance">Relevance</option>
+                                <option value="price-low">Price: Low to High</option>
+                                <option value="price-high">Price: High to Low</option>
+                                <option value="name">Name: A to Z</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="products-grid" id="products-grid">
+                        <!-- Products will be loaded dynamically -->
+                    </div>
+
+                    <div class="loading-spinner" id="loading-spinner" style="display: none;">
+                        <div class="spinner"></div>
+                        <p>Loading products...</p>
+                    </div>
+
+                    <div class="no-products" id="no-products" style="display: none;">
+                        <p>No products found matching your filters.</p>
+                    </div>
+                </section>
+
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>blinkit</h3>
+                    <p>Groceries delivered in 10 minutes</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Useful Links</h4>
+                    <ul>
+                        <li><a href="#">About</a></li>
+                        <li><a href="#">Careers</a></li>
+                        <li><a href="#">Blog</a></li>
+                        <li><a href="#">Press</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Categories</h4>
+                    <ul>
+                        <li><a href="products.html?category=vegetables">Vegetables & Fruits</a></li>
+                        <li><a href="products.html?category=dairy">Dairy & Breakfast</a></li>
+                        <li><a href="products.html?category=snacks">Snacks & Munchies</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Blinkit. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Cart Sidebar (Hidden by default) -->
+    <div class="cart-sidebar" id="cart-sidebar">
+        <div class="cart-header">
+            <h3>My Cart</h3>
+            <button class="close-cart" id="close-cart">✕</button>
+        </div>
+        <div class="cart-items" id="cart-items">
+            <!-- Cart items will be loaded here -->
+        </div>
+        <div class="cart-footer">
+            <div class="cart-total">
+                <span>Total:</span>
+                <span class="total-amount" id="total-amount">₹0.00</span>
+            </div>
+            <button class="btn-checkout" id="btn-checkout">Proceed to Checkout</button>
+        </div>
+    </div>
+
+    <!-- Overlay -->
+    <div class="overlay" id="overlay"></div>
+
+    <!-- Scripts -->
+    <script type="module" src="js/app.js"></script>
+    <script type="module" src="js/cart.js"></script>
+    <script type="module" src="js/products.js"></script>
+</body>
+</html>

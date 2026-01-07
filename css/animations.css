@@ -1,0 +1,237 @@
+/* ============================================
+   CART ANIMATIONS & VISUAL FEEDBACK
+   Add to main styles.css
+   ============================================ */
+
+/* Toast Notification for Cart Actions */
+.toast-notification {
+    position: fixed;
+    bottom: 80px;
+    right: 20px;
+    background: var(--primary-green);
+    color: var(--white);
+    padding: 15px 25px;
+    border-radius: var(--border-radius);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+    z-index: 3000;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    animation: slideInUp 0.3s ease-out;
+    opacity: 0;
+    transform: translateY(20px);
+}
+
+.toast-notification.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.toast-notification.hide {
+    animation: slideOutDown 0.3s ease-in forwards;
+}
+
+@keyframes slideInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes slideOutDown {
+    from {
+        opacity: 1;
+        transform: translateY(0);
+    }
+    to {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+}
+
+/* Pulse animation for cart button */
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+    100% { transform: scale(1); }
+}
+
+.btn-cart.pulse {
+    animation: pulse 0.3s ease-in-out;
+}
+
+/* Product card hover effect */
+.product-card {
+    position: relative;
+    overflow: hidden;
+}
+
+.product-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+    transition: left 0.5s;
+}
+
+.product-card:hover::before {
+    left: 100%;
+}
+
+/* Loading state for products */
+.product-skeleton {
+    background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+    background-size: 200% 100%;
+    animation: loading 1.5s infinite;
+    border-radius: var(--border-radius);
+}
+
+@keyframes loading {
+    0% { background-position: 200% 0; }
+    100% { background-position: -200% 0; }
+}
+
+/* Empty cart animation */
+.empty-cart-icon {
+    animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+
+/* Add to cart button states */
+.btn-add-to-cart {
+    position: relative;
+    overflow: hidden;
+}
+
+.btn-add-to-cart.adding {
+    background: var(--dark-green);
+    pointer-events: none;
+}
+
+.btn-add-to-cart.adding::after {
+    content: '✓';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) scale(0);
+    animation: checkmark 0.4s ease-out forwards;
+}
+
+@keyframes checkmark {
+    0% {
+        transform: translate(-50%, -50%) scale(0);
+        opacity: 0;
+    }
+    50% {
+        transform: translate(-50%, -50%) scale(1.5);
+        opacity: 1;
+    }
+    100% {
+        transform: translate(-50%, -50%) scale(1);
+        opacity: 1;
+    }
+}
+
+/* Cart item remove animation */
+.cart-item.removing {
+    animation: fadeOutLeft 0.3s ease-out forwards;
+}
+
+@keyframes fadeOutLeft {
+    from {
+        opacity: 1;
+        transform: translateX(0);
+    }
+    to {
+        opacity: 0;
+        transform: translateX(-100px);
+    }
+}
+
+/* Quantity button feedback */
+.qty-btn:active {
+    transform: scale(0.9);
+}
+
+/* Price highlight animation */
+.product-price {
+    position: relative;
+}
+
+.product-price.highlight {
+    animation: highlightPrice 0.5s ease-out;
+}
+
+@keyframes highlightPrice {
+    0%, 100% { color: var(--gray-dark); }
+    50% { color: var(--primary-green); transform: scale(1.1); }
+}
+
+/* Search bar focus effect */
+.search-bar:focus-within {
+    box-shadow: 0 0 0 3px rgba(84, 178, 38, 0.2);
+    transform: scale(1.02);
+    transition: all 0.3s ease;
+}
+
+/* Filter checkbox animation */
+.filter-checkbox:checked + span {
+    color: var(--primary-green);
+    font-weight: 600;
+}
+
+/* Smooth scroll behavior */
+html {
+    scroll-behavior: smooth;
+}
+
+/* Loading overlay */
+.loading-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(255, 255, 255, 0.9);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 5000;
+}
+
+.loading-overlay .spinner {
+    width: 60px;
+    height: 60px;
+    border-width: 5px;
+}
+
+/* Success checkmark animation */
+@keyframes successPulse {
+    0% {
+        transform: scale(0);
+        opacity: 0;
+    }
+    50% {
+        transform: scale(1.2);
+        opacity: 1;
+    }
+    100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+.success-icon {
+    animation: successPulse 0.6s ease-out;
+}

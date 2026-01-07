@@ -1,0 +1,364 @@
+{
+  "products": [
+    {
+      "id": 1,
+      "name": "Fresh Tomatoes",
+      "category": "vegetables",
+      "price": 45,
+      "weight": "500g",
+      "brand": "Fresh Farm",
+      "emoji": "🍅"
+    },
+    {
+      "id": 2,
+      "name": "Amul Milk",
+      "category": "dairy",
+      "price": 65,
+      "weight": "1L",
+      "brand": "Amul",
+      "emoji": "🥛"
+    },
+    {
+      "id": 3,
+      "name": "Britannia Bread",
+      "category": "bakery",
+      "price": 35,
+      "weight": "400g",
+      "brand": "Britannia",
+      "emoji": "🍞"
+    },
+    {
+      "id": 4,
+      "name": "Lays Chips",
+      "category": "snacks",
+      "price": 20,
+      "weight": "52g",
+      "brand": "Lays",
+      "emoji": "🍟"
+    },
+    {
+      "id": 5,
+      "name": "Coca Cola",
+      "category": "beverages",
+      "price": 40,
+      "weight": "750ml",
+      "brand": "Coca Cola",
+      "emoji": "🥤"
+    },
+    {
+      "id": 6,
+      "name": "Fresh Bananas",
+      "category": "vegetables",
+      "price": 55,
+      "weight": "1kg",
+      "brand": "Fresh Farm",
+      "emoji": "🍌"
+    },
+    {
+      "id": 7,
+      "name": "Amul Butter",
+      "category": "dairy",
+      "price": 55,
+      "weight": "100g",
+      "brand": "Amul",
+      "emoji": "🧈"
+    },
+    {
+      "id": 8,
+      "name": "Parle-G Biscuits",
+      "category": "bakery",
+      "price": 10,
+      "weight": "100g",
+      "brand": "Parle",
+      "emoji": "🍪"
+    },
+    {
+      "id": 9,
+      "name": "Maggi Noodles",
+      "category": "instant",
+      "price": 14,
+      "weight": "70g",
+      "brand": "Nestle",
+      "emoji": "🍜"
+    },
+    {
+      "id": 10,
+      "name": "Tropicana Juice",
+      "category": "beverages",
+      "price": 120,
+      "weight": "1L",
+      "brand": "Tropicana",
+      "emoji": "🧃"
+    },
+    {
+      "id": 11,
+      "name": "Fresh Apples",
+      "category": "vegetables",
+      "price": 180,
+      "weight": "1kg",
+      "brand": "Fresh Farm",
+      "emoji": "🍎"
+    },
+    {
+      "id": 12,
+      "name": "Amul Cheese",
+      "category": "dairy",
+      "price": 140,
+      "weight": "200g",
+      "brand": "Amul",
+      "emoji": "🧀"
+    },
+    {
+      "id": 13,
+      "name": "Kurkure",
+      "category": "snacks",
+      "price": 20,
+      "weight": "65g",
+      "brand": "Kurkure",
+      "emoji": "🌽"
+    },
+    {
+      "id": 14,
+      "name": "Sprite",
+      "category": "beverages",
+      "price": 40,
+      "weight": "750ml",
+      "brand": "Sprite",
+      "emoji": "🥤"
+    },
+    {
+      "id": 15,
+      "name": "Fresh Potatoes",
+      "category": "vegetables",
+      "price": 35,
+      "weight": "1kg",
+      "brand": "Fresh Farm",
+      "emoji": "🥔"
+    },
+    {
+      "id": 16,
+      "name": "Amul Curd",
+      "category": "dairy",
+      "price": 30,
+      "weight": "400g",
+      "brand": "Amul",
+      "emoji": "🥛"
+    },
+    {
+      "id": 17,
+      "name": "Britannia Cake",
+      "category": "bakery",
+      "price": 45,
+      "weight": "200g",
+      "brand": "Britannia",
+      "emoji": "🍰"
+    },
+    {
+      "id": 18,
+      "name": "Bingo Chips",
+      "category": "snacks",
+      "price": 20,
+      "weight": "60g",
+      "brand": "Bingo",
+      "emoji": "🥔"
+    },
+    {
+      "id": 19,
+      "name": "McCain Fries",
+      "category": "instant",
+      "price": 160,
+      "weight": "420g",
+      "brand": "McCain",
+      "emoji": "🍟"
+    },
+    {
+      "id": 20,
+      "name": "Real Juice",
+      "category": "beverages",
+      "price": 100,
+      "weight": "1L",
+      "brand": "Dabur",
+      "emoji": "🧃"
+    },
+    {
+      "id": 21,
+      "name": "Fresh Onions",
+      "category": "vegetables",
+      "price": 40,
+      "weight": "1kg",
+      "brand": "Fresh Farm",
+      "emoji": "🧅"
+    },
+    {
+      "id": 22,
+      "name": "Nestle Yogurt",
+      "category": "dairy",
+      "price": 25,
+      "weight": "100g",
+      "brand": "Nestle",
+      "emoji": "🥛"
+    },
+    {
+      "id": 23,
+      "name": "Parle Monaco",
+      "category": "bakery",
+      "price": 20,
+      "weight": "150g",
+      "brand": "Parle",
+      "emoji": "🍪"
+    },
+    {
+      "id": 24,
+      "name": "Haldiram Namkeen",
+      "category": "snacks",
+      "price": 55,
+      "weight": "200g",
+      "brand": "Haldiram",
+      "emoji": "🥜"
+    },
+    {
+      "id": 25,
+      "name": "Fresh Carrots",
+      "category": "vegetables",
+      "price": 50,
+      "weight": "500g",
+      "brand": "Fresh Farm",
+      "emoji": "🥕"
+    },
+    {
+      "id": 26,
+      "name": "Amul Ice Cream",
+      "category": "dairy",
+      "price": 120,
+      "weight": "500ml",
+      "brand": "Amul",
+      "emoji": "🍦"
+    },
+    {
+      "id": 27,
+      "name": "Sunfeast Cookies",
+      "category": "bakery",
+      "price": 30,
+      "weight": "150g",
+      "brand": "Sunfeast",
+      "emoji": "🍪"
+    },
+    {
+      "id": 28,
+      "name": "Pepsi",
+      "category": "beverages",
+      "price": 40,
+      "weight": "750ml",
+      "brand": "Pepsi",
+      "emoji": "🥤"
+    },
+    {
+      "id": 29,
+      "name": "Yippee Noodles",
+      "category": "instant",
+      "price": 12,
+      "weight": "60g",
+      "brand": "Sunfeast",
+      "emoji": "🍜"
+    },
+    {
+      "id": 30,
+      "name": "Fresh Grapes",
+      "category": "vegetables",
+      "price": 90,
+      "weight": "500g",
+      "brand": "Fresh Farm",
+      "emoji": "🍇"
+    },
+    {
+      "id": 31,
+      "name": "Vim Dishwash",
+      "category": "cleaning",
+      "price": 85,
+      "weight": "500ml",
+      "brand": "Vim",
+      "emoji": "🧼"
+    },
+    {
+      "id": 32,
+      "name": "Surf Excel",
+      "category": "cleaning",
+      "price": 150,
+      "weight": "1kg",
+      "brand": "Surf",
+      "emoji": "🧺"
+    },
+    {
+      "id": 33,
+      "name": "Harpic Toilet Cleaner",
+      "category": "cleaning",
+      "price": 110,
+      "weight": "500ml",
+      "brand": "Harpic",
+      "emoji": "🚽"
+    },
+    {
+      "id": 34,
+      "name": "Lizol Floor Cleaner",
+      "category": "cleaning",
+      "price": 180,
+      "weight": "975ml",
+      "brand": "Lizol",
+      "emoji": "🧹"
+    },
+    {
+      "id": 35,
+      "name": "Colgate Toothpaste",
+      "category": "personal",
+      "price": 85,
+      "weight": "200g",
+      "brand": "Colgate",
+      "emoji": "🦷"
+    },
+    {
+      "id": 36,
+      "name": "Dove Soap",
+      "category": "personal",
+      "price": 65,
+      "weight": "125g",
+      "brand": "Dove",
+      "emoji": "🧼"
+    },
+    {
+      "id": 37,
+      "name": "Head & Shoulders",
+      "category": "personal",
+      "price": 220,
+      "weight": "340ml",
+      "brand": "H&S",
+      "emoji": "🧴"
+    },
+    {
+      "id": 38,
+      "name": "Ponds Face Cream",
+      "category": "personal",
+      "price": 150,
+      "weight": "100g",
+      "brand": "Ponds",
+      "emoji": "🧴"
+    },
+    {
+      "id": 39,
+      "name": "Dettol Handwash",
+      "category": "personal",
+      "price": 75,
+      "weight": "200ml",
+      "brand": "Dettol",
+      "emoji": "🧼"
+    },
+    {
+      "id": 40,
+      "name": "Fresh Mangoes",
+      "category": "vegetables",
+      "price": 150,
+      "weight": "1kg",
+      "brand": "Fresh Farm",
+      "emoji": "🥭"
+    }
+  ]
+}

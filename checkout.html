@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout - Blinkit</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/layout.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="stylesheet" href="css/animations.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <a href="index.html"><h1>blinkit</h1></a>
+                    <p class="tagline">groceries in minutes</p>
+                </div>
+                
+                <div class="checkout-steps">
+                    <span class="step active">🛒 Cart</span>
+                    <span class="step-arrow">→</span>
+                    <span class="step active">📍 Address</span>
+                    <span class="step-arrow">→</span>
+                    <span class="step">💳 Payment</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="checkout-page">
+        <div class="container">
+            <div class="checkout-layout">
+                
+                <!-- Left Side - Address & Delivery -->
+                <section class="checkout-main">
+                    
+                    <!-- Delivery Address Section -->
+                    <div class="checkout-section">
+                        <div class="section-header">
+                            <h2>Delivery Address</h2>
+                            <button class="btn-add-address" id="btn-add-address">+ Add New Address</button>
+                        </div>
+                        
+                        <div class="address-list" id="address-list">
+                            <!-- Saved addresses -->
+                            <label class="address-card">
+                                <input type="radio" name="address" value="1" class="address-radio" checked>
+                                <div class="address-content">
+                                    <div class="address-type">🏠 Home</div>
+                                    <div class="address-details">
+                                        <p><strong>John Doe</strong></p>
+                                        <p>123, Main Street, Near Central Park</p>
+                                        <p>Mumbai, Maharashtra - 400001</p>
+                                        <p>Phone: +91 9876543210</p>
+                                    </div>
+                                    <div class="address-actions">
+                                        <button class="btn-edit">Edit</button>
+                                        <button class="btn-delete">Delete</button>
+                                    </div>
+                                </div>
+                            </label>
+
+                            <label class="address-card">
+                                <input type="radio" name="address" value="2" class="address-radio">
+                                <div class="address-content">
+                                    <div class="address-type">💼 Office</div>
+                                    <div class="address-details">
+                                        <p><strong>John Doe</strong></p>
+                                        <p>456, Business Tower, Floor 5</p>
+                                        <p>Mumbai, Maharashtra - 400002</p>
+                                        <p>Phone: +91 9876543210</p>
+                                    </div>
+                                    <div class="address-actions">
+                                        <button class="btn-edit">Edit</button>
+                                        <button class="btn-delete">Delete</button>
+                                    </div>
+                                </div>
+                            </label>
+                        </div>
+
+                        <!-- Add New Address Form (Hidden by default) -->
+                        <div class="address-form" id="address-form" style="display: none;">
+                            <h3>Add New Address</h3>
+                            <form id="new-address-form">
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="name">Full Name *</label>
+                                        <input type="text" id="name" name="name" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="phone">Phone Number *</label>
+                                        <input type="tel" id="phone" name="phone" required>
+                                    </div>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="address-line">House No., Building Name *</label>
+                                    <input type="text" id="address-line" name="address-line" required>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="area">Road name, Area, Colony *</label>
+                                    <input type="text" id="area" name="area" required>
+                                </div>
+
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="city">City *</label>
+                                        <input type="text" id="city" name="city" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="pincode">Pincode *</label>
+                                        <input type="text" id="pincode" name="pincode" required>
+                                    </div>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="state">State *</label>
+                                    <select id="state" name="state" required>
+                                        <option value="">Select State</option>
+                                        <option value="maharashtra">Maharashtra</option>
+                                        <option value="delhi">Delhi</option>
+                                        <option value="karnataka">Karnataka</option>
+                                        <option value="tamil-nadu">Tamil Nadu</option>
+                                    </select>
+                                </div>
+
+                                <div class="form-group">
+                                    <label>Address Type</label>
+                                    <div class="address-type-options">
+                                        <label>
+                                            <input type="radio" name="address-type" value="home" checked>
+                                            <span>🏠 Home</span>
+                                        </label>
+                                        <label>
+                                            <input type="radio" name="address-type" value="office">
+                                            <span>💼 Office</span>
+                                        </label>
+                                        <label>
+                                            <input type="radio" name="address-type" value="other">
+                                            <span>📍 Other</span>
+                                        </label>
+                                    </div>
+                                </div>
+
+                                <div class="form-actions">
+                                    <button type="button" class="btn-cancel" id="btn-cancel-address">Cancel</button>
+                                    <button type="submit" class="btn-save">Save Address</button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+
+                    <!-- Delivery Time Slot -->
+                    <div class="checkout-section">
+                        <h2>Delivery Time</h2>
+                        <div class="time-slots">
+                            <label class="time-slot-card">
+                                <input type="radio" name="time-slot" value="asap" checked>
+                                <div class="slot-content">
+                                    <strong>⚡ Express Delivery</strong>
+                                    <span>Within 10 minutes</span>
+                                </div>
+                            </label>
+                            <label class="time-slot-card">
+                                <input type="radio" name="time-slot" value="30min">
+                                <div class="slot-content">
+                                    <strong>🕐 30 Minutes</strong>
+                                    <span>Deliver in 30 mins</span>
+                                </div>
+                            </label>
+                            <label class="time-slot-card">
+                                <input type="radio" name="time-slot" value="1hour">
+                                <div class="slot-content">
+                                    <strong>🕑 1 Hour</strong>
+                                    <span>Deliver in 1 hour</span>
+                                </div>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Payment Method -->
+                    <div class="checkout-section">
+                        <h2>Payment Method</h2>
+                        <div class="payment-methods">
+                            <label class="payment-card">
+                                <input type="radio" name="payment" value="online" checked>
+                                <div class="payment-content">
+                                    <strong>💳 Online Payment</strong>
+                                    <span>Credit/Debit Card, UPI, Wallets</span>
+                                </div>
+                            </label>
+                            <label class="payment-card">
+                                <input type="radio" name="payment" value="cod">
+                                <div class="payment-content">
+                                    <strong>💵 Cash on Delivery</strong>
+                                    <span>Pay when you receive</span>
+                                </div>
+                            </label>
+                        </div>
+                    </div>
+
+                </section>
+
+                <!-- Right Side - Order Summary -->
+                <aside class="order-summary">
+                    <div class="summary-card">
+                        <h3>Order Summary</h3>
+                        
+                        <div class="cart-items-summary" id="checkout-cart-items">
+                            <!-- Cart items will be loaded here -->
+                        </div>
+
+                        <div class="bill-details">
+                            <h4>Bill Details</h4>
+                            <div class="bill-row">
+                                <span>Items Total</span>
+                                <span id="items-total">₹0.00</span>
+                            </div>
+                            <div class="bill-row">
+                                <span>Delivery Fee</span>
+                                <span class="delivery-fee">FREE</span>
+                            </div>
+                            <div class="bill-row">
+                                <span>Handling Charge</span>
+                                <span id="handling-charge">₹5.00</span>
+                            </div>
+                            <div class="bill-row discount">
+                                <span>Discount</span>
+                                <span class="discount-amount" id="discount-amount">- ₹0.00</span>
+                            </div>
+                            <hr>
+                            <div class="bill-row total">
+                                <strong>Grand Total</strong>
+                                <strong id="grand-total">₹0.00</strong>
+                            </div>
+                        </div>
+
+                        <div class="promo-code">
+                            <input type="text" placeholder="Enter promo code" id="promo-input">
+                            <button class="btn-apply" id="btn-apply-promo">Apply</button>
+                        </div>
+
+                        <button class="btn-place-order" id="btn-place-order">
+                            Place Order
+                        </button>
+
+                        <div class="payment-security">
+                            <p>🔒 Secure payment powered by Stripe</p>
+                        </div>
+                    </div>
+                </aside>
+
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom">
+                <p>&copy; 2026 Blinkit. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Stripe Script -->
+    <script src="https://js.stripe.com/v3/"></script>
+    
+    <!-- Scripts -->
+    <script type="module" src="js/app.js"></script>
+    <script type="module" src="js/cart.js"></script>
+    <script type="module" src="js/checkout.js"></script>
+    <script type="module" src="js/stripe-handler.js"></script>
+</body>
+</html>
